@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tes Usia Hati</title>
+<meta name="description" content="Tes 20 soal lucu untuk tahu usia hatimu: Jiwa Remaja, Jiwa Dewasa Muda, Jiwa Bijaksana, atau Jiwa Anak Ceria. Hanya hiburan.">
+<meta name="theme-color" content="#0d9488">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root { --txt:#1f2937; --mut:#6b7280; --garis:#e5e7eb; --biru:#0d9488; --bg:#ffffff; --kartu:#f9fafb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--txt); background:var(--bg); line-height:1.6; }
+  header, main, footer { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 24px; }
+  h1 { font-size: 24px; margin: 8px 0 4px; font-weight: 600; }
+  h2 { font-size: 18px; margin: 20px 0 8px; font-weight: 600; }
+  h3 { font-size: 17px; margin: 12px 0 4px; }
+  p { margin: 8px 0; }
+  .mut { color: var(--mut); font-size: 14px; }
+  .kartu { background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .btn { display:inline-block; border:1px solid var(--garis); background:#fff; color:var(--txt); border-radius:10px; padding:10px 16px; font-size:15px; cursor:pointer; text-decoration:none; font-family:inherit; }
+  .btn.utama { background: var(--biru); border-color: var(--biru); color:#fff; font-weight:600; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .masukan { border:1px solid var(--garis); border-radius:10px; padding:9px 12px; font-size:15px; font-family:inherit; width:100%; max-width:220px; }
+  .opsi { display:grid; gap:8px; margin-top:12px; }
+  .opsi button { text-align:left; border:1px solid var(--garis); background:#fff; border-radius:10px; padding:12px 14px; font-size:15px; cursor:pointer; font-family:inherit; color:var(--txt); }
+  .opsi button:hover { border-color: var(--biru); }
+  .opsi button.pilih { border:2px solid var(--biru); background:#f0fdfa; }
+  .progres { height: 8px; background: var(--garis); border-radius: 999px; overflow: hidden; margin: 12px 0; }
+  .progres i { display:block; height:100%; background: var(--biru); width:0; transition: width .2s; }
+  .bar { height: 10px; background: var(--garis); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .bar i { display:block; height:100%; }
+  .baris { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .nav { display:flex; justify-content:space-between; gap:8px; margin-top:16px; flex-wrap:wrap; }
+  .sembunyi { display:none !important; }
+  .tipe-baris { padding: 10px 0; border-bottom: 1px solid var(--garis); }
+  .tipe-baris:last-child { border-bottom: 0; }
+  .tipe-baris .judul { display:flex; justify-content:space-between; gap:8px; font-weight:600; }
+  .tips { margin: 6px 0 0 18px; padding:0; }
+  .tips li { margin: 4px 0; }
+  .analisa { padding: 12px 0; border-bottom: 1px solid var(--garis); }
+  .analisa:last-child { border-bottom: 0; }
+  .lencana { display:inline-block; font-size:12px; border-radius:999px; padding:2px 10px; margin-left:6px; vertical-align:middle; color:#fff; }
+  .pilihan { font-size:14px; color:var(--txt); margin:4px 0; }
+  .catatan { font-size:14px; color:var(--txt); background:#fff; border-left:3px solid var(--biru); padding:8px 12px; margin:6px 0 0; border-radius:0 8px 8px 0; }
+  .ringkas { font-size:16px; }
+  .share { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:12px; }
+  .btn.wa { background:#25d366; border-color:#25d366; color:#fff; font-weight:600; text-decoration:none; }
+  .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; border-radius:12px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .track::-webkit-scrollbar { display:none; }
+  .slide { flex:0 0 100%; scroll-snap-align:start; display:block; }
+  .slide img { width:100%; height:auto; display:block; border-radius:12px; }
+  .dots { display:flex; justify-content:center; gap:8px; margin-top:10px; }
+  .dots button { width:10px; height:10px; border-radius:50%; border:0; padding:0; background:#cbd5e1; cursor:pointer; }
+  .dots button.on { background:var(--biru); }
+  footer { border-top: 1px solid var(--garis); margin-top: 32px; padding-top: 16px; padding-bottom: 32px; font-size: 14px; color: var(--mut); }
+  footer a { color: var(--biru); }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--txt); color:#fff; padding: 10px 14px; border-radius: 10px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tes Usia Hati</h1>
+  <p class="mut">20 soal. Pilih jawaban yang paling sesuai dengan kebiasaanmu yang sebenarnya, bukan yang ingin kamu lakukan.</p>
+</header>
+
+<main>
+  <!-- layar awal -->
+  <section id="mulai" class="kartu">
+    <p>Tes ini lucu-lucuan untuk melihat <b>usia hatimu</b>. Hasilnya salah satu dari empat jiwa: <b>Jiwa Remaja</b>, <b>Jiwa Dewasa Muda</b>, <b>Jiwa Bijaksana</b>, atau <b>Jiwa Anak Ceria</b>. Setiap jawaban akan dijelaskan, jadi kamu tahu alasannya.</p>
+    <p class="mut">Ini hanya hiburan. Hasilnya tidak ada hubungannya dengan usia asli atau kesehatan mental. Hasil hanya disimpan di perangkat ini. Tidak ada data yang dikirim ke server.</p>
+    <div class="nav">
+      <button class="btn utama" id="btnMulai">Mulai tes</button>
+    </div>
+    <div class="nav" style="margin-top:8px">
+      <input class="masukan" id="kodeCepat" type="text" autocomplete="off" placeholder="Kode lewati ke hasil">
+      <button class="btn" id="btnKode">Buka hasil</button>
+    </div>
+  </section>
+  <div class="kartu" style="padding:10px"><div class="carousel" id="kar1"></div><p class="mut" style="text-align:center;margin:6px 0 0;font-size:13px">Promosi · Amajing Labs</p></div>
+
+  <!-- layar soal -->
+  <section id="soal" class="sembunyi">
+    <div class="baris"><span class="mut" id="infoSoal"></span><span class="mut">Pilih satu jawaban</span></div>
+    <div class="progres"><i id="isiProgres"></i></div>
+    <div class="kartu">
+      <p id="teksSoal" style="font-size:17px;font-weight:600;margin:0"></p>
+      <div class="opsi" id="opsi"></div>
+    </div>
+    <div class="nav">
+      <button class="btn" id="btnPrev">← Sebelumnya</button>
+      <button class="btn utama" id="btnNext" disabled>Berikutnya →</button>
+    </div>
+  </section>
+
+  <!-- layar hasil -->
+  <section id="hasil" class="sembunyi">
+    <div class="kartu" style="text-align:center">
+      <div class="mut">Usia hatimu menurut tes ini</div>
+      <div style="font-size:30px;font-weight:700;line-height:1.2" id="namaUtama"></div>
+      <p class="ringkas" id="ringkasUtama"></p>
+      <div class="mut" id="pendampingTeks"></div>
+    </div>
+
+    <h2>Seberapa kuat setiap jiwa</h2>
+    <div class="kartu" id="daftarTipe"></div>
+
+    <h2>Tentang jiwamu</h2>
+    <div class="kartu" id="detailUtama"></div>
+
+    <h2>Analisa jawabanmu</h2>
+    <p class="mut">Setiap jawaban punya penjelasan singkat. Tidak ada jawaban yang salah.</p>
+    <div class="kartu" id="analisa"></div>
+
+    <div class="kartu" style="text-align:center">
+      <b>Ajak teman mencoba tes ini</b>
+      <div class="share">
+        <button class="btn utama" id="btnShare">📤 Bagikan</button>
+        <a class="btn wa" id="btnWa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+        <button class="btn" id="btnSalinLink">Salin link</button>
+      </div>
+    </div>
+
+    <div class="kartu" style="padding:10px"><div class="carousel" id="kar2"></div><p class="mut" style="text-align:center;margin:6px 0 0;font-size:13px">Promosi · Amajing Labs</p></div>
+
+    <div class="nav">
+      <button class="btn" id="btnUlang">Ulangi tes</button>
+      <button class="btn" id="btnSalin">Salin hasil</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Dibuat oleh <b>Amajing Labs</b>.</p>
+  <p>
+    <a href="https://forms.gle/fZAtNMCwKqhQhgpKA" target="_blank" rel="noopener">💬 Kirim masukan</a> ·
+    <a href="https://saweria.co/amajinglabs" target="_blank" rel="noopener">☕ Traktir kopi</a>
+  </p>
+  <p>Tes ini hanya hiburan. Bukan alat ukur usia, kecerdasan, atau kondisi psikologis.</p>
+</footer>
+<div id="toast" class="sembunyi"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- data jiwa ----------
+  // Kode: R = Jiwa Remaja, D = Jiwa Dewasa Muda, B = Jiwa Bijaksana, C = Jiwa Anak Ceria
+  var TIPE = {
+    R: { nama: 'Jiwa Remaja', warna: '#ec4899',
+      ringkas: 'Hatimu masih penuh semangat dan rasa ingin tahu. Kamu suka hal baru, drama kecil, dan tren yang sedang ramai.',
+      ciri: ['Cepat tertarik pada tren dan hal baru', 'Ekspresif dan mudah bersemangat', 'Kadang emosinya naik turun cepat', 'Suka berkumpul bersama teman'],
+      kuat: 'Kamu cepat antusias dan mudah membawa suasana seru.',
+      perlu: 'Kadang keputusan diambil terburu-buru, dan perasaan bisa terasa lebih besar dari biasanya.',
+      tips: ['Sebelum memutuskan hal besar, beri waktu satu malam untuk berpikir.', 'Catat satu hal yang membuatmu senang setiap hari.', 'Ajak teman bercerita saat perasaan sedang campur aduk.'] },
+    D: { nama: 'Jiwa Dewasa Muda', warna: '#0d9488',
+      ringkas: 'Kamu seimbang antara semangat dan tanggung jawab. Kamu sedang belajar menentukan arah hidupmu sendiri.',
+      ciri: ['Mulai memikirkan karier dan masa depan', 'Senang bersenang-senang tapi tetap bertanggung jawab', 'Mandiri dalam banyak hal', 'Masih belajar mengenal diri sendiri'],
+      kuat: 'Kamu bisa menyesuaikan diri di banyak situasi dan mulai membuat keputusan sendiri.',
+      perlu: 'Kadang merasa belum yakin pada pilihan sendiri, dan membandingkan diri dengan orang lain.',
+      tips: ['Tulis tiga hal yang ingin kamu capai dalam satu tahun ke depan.', 'Beri ruang untuk istirahat, tidak semua harus produktif.', 'Bandingkan dirimu hari ini dengan dirimu sebulan lalu, bukan dengan orang lain.'] },
+    B: { nama: 'Jiwa Bijaksana', warna: '#6366f1',
+      ringkas: 'Kamu tenang dan melihat sesuatu dengan sudut pandang yang luas. Kamu suka mendengar dan merenungkan banyak hal.',
+      ciri: ['Tenang dalam menghadapi masalah', 'Suka mendengarkan sebelum berbicara', 'Menghargai pengalaman dan nasihat', 'Kadang terlalu banyak berpikir'],
+      kuat: 'Kamu menjadi tempat orang bercerita dan membantu melihat masalah dengan jernih.',
+      perlu: 'Kadang terlalu lama merenung sampai lupa menikmati saat ini.',
+      tips: ['Sisihkan waktu untuk hal yang murni menyenangkan tanpa dipikirkan.', 'Bagikan pengalamanmu kepada orang yang lebih muda dengan santai.', 'Coba satu hal baru setiap bulan untuk menjaga semangat.'] },
+    C: { nama: 'Jiwa Anak Ceria', warna: '#f59e0b',
+      ringkas: 'Kamu polos, ceria, dan suka hal sederhana. Dunia terasa menyenangkan karena kamu melihatnya dengan mata yang penuh rasa ingin tahu.',
+      ciri: ['Suka hal sederhana dan permainan', 'Mudah tertawa dan bahagia', 'Penasaran pada hal kecil di sekitar', 'Terbuka dan jujur dengan perasaan'],
+      kuat: 'Kamu membawa kegembiraan dan membuat orang lain ikut rileks.',
+      perlu: 'Kadang sulit menyimpan hal yang membuat kecewa, dan tanggung jawab bisa terasa berat.',
+      tips: ['Sisihkan satu waktu tiap minggu untuk bermain atau melakukan hobi lama.', 'Ungkapkan perasaan kecewa dengan kata-kata sederhana.', 'Ajak keluarga atau teman melakukan kegiatan sederhana bersama.'] }
+  };
+  var URUT_TIPE = ['R', 'D', 'B', 'C'];
+
+  // ---------- 20 soal ----------
+  var SOAL = [
+    ['Kalau ada wahana permainan di pasar malam, kamu?', [
+      ['Naik yang paling tinggi dan paling cepat.', 'R', 'Kamu suka sensasi dan keseruan. Itu ciri Jiwa Remaja.'],
+      ['Ikut satu wahana, lalu duduk dan menikmati suasana.', 'D', 'Kamu menikmati keseruan sambil tetap santai. Itu ciri Jiwa Dewasa Muda.'],
+      ['Menonton orang lain bermain sambil mengamati.', 'B', 'Kamu menikmati pemandangan dari sudut tenang. Itu ciri Jiwa Bijaksana.'],
+      ['Naik komidi putar dan tertawa lepas.', 'C', 'Kamu bahagia dengan hal sederhana. Itu ciri Jiwa Anak Ceria.']]],
+    ['Pilihan mainan atau hobi yang paling kamu suka?', [
+      ['Game online yang ramai bersama teman.', 'R', 'Kamu suka aktivitas seru bersama orang lain. Itu ciri Jiwa Remaja.'],
+      ['Olahraga atau hobi yang butuh disiplin.', 'D', 'Kamu suka kegiatan yang membangun diri. Itu ciri Jiwa Dewasa Muda.'],
+      ['Membaca buku atau menulis catatan.', 'B', 'Kamu suka merenung lewat tulisan. Itu ciri Jiwa Bijaksana.'],
+      ['Menggambar, mewarnai, atau bermain bebas.', 'C', 'Kamu suka berkreasi tanpa beban. Itu ciri Jiwa Anak Ceria.']]],
+    ['Kalau harus bangun pagi untuk kegiatan penting, kamu?', [
+      ['Sulit bangun, dan sering minta lima menit lagi.', 'R', 'Kamu suka menikmati tidur. Itu ciri Jiwa Remaja.'],
+      ['Bangun dengan alarm, lalu langsung bersiap.', 'D', 'Kamu bertanggung jawab pada jadwal. Itu ciri Jiwa Dewasa Muda.'],
+      ['Bangun sebelum alarm, lalu menikmati pagi yang tenang.', 'B', 'Kamu menikmati ketenangan pagi. Itu ciri Jiwa Bijaksana.'],
+      ['Bangun dengan semangat dan langsung ingin bermain.', 'C', 'Kamu penuh energi sejak pagi. Itu ciri Jiwa Anak Ceria.']]],
+    ['Kalau ada teman sedang sedih, kamu?', [
+      ['Mengajaknya bercanda supaya lebih ceria.', 'R', 'Kamu suka membuat suasana kembali hidup. Itu ciri Jiwa Remaja.'],
+      ['Mendengarkan dan memberi saran yang masuk akal.', 'D', 'Kamu membantu dengan langkah nyata. Itu ciri Jiwa Dewasa Muda.'],
+      ['Menemaninya dengan tenang dan sabar.', 'B', 'Kamu memberi rasa aman lewat kehadiran. Itu ciri Jiwa Bijaksana.'],
+      ['Memberinya permen atau hadiah kecil.', 'C', 'Kamu membuat orang senang dengan cara sederhana. Itu ciri Jiwa Anak Ceria.']]],
+    ['Makanan yang paling kamu suka?', [
+      ['Jajanan pedas dan yang sedang viral.', 'R', 'Kamu suka rasa yang berani. Itu ciri Jiwa Remaja.'],
+      ['Makanan rumahan yang seimbang.', 'D', 'Kamu suka makanan yang sehat dan mengenyangkan. Itu ciri Jiwa Dewasa Muda.'],
+      ['Teh atau kopi sambil membaca.', 'B', 'Kamu suka menikmati hal yang tenang. Itu ciri Jiwa Bijaksana.'],
+      ['Es krim atau cokelat.', 'C', 'Kamu suka makanan manis yang menyenangkan. Itu ciri Jiwa Anak Ceria.']]],
+    ['Kalau ada hari libur tanpa rencana, kamu?', [
+      ['Keluar rumah cari keseruan dengan teman.', 'R', 'Kamu suka hari yang penuh kejutan. Itu ciri Jiwa Remaja.'],
+      ['Mengurus hal yang tertunda, lalu bersantai.', 'D', 'Kamu suka menyelesaikan sesuatu dulu. Itu ciri Jiwa Dewasa Muda.'],
+      ['Istirahat di rumah dengan tenang.', 'B', 'Kamu suka hari yang tenang. Itu ciri Jiwa Bijaksana.'],
+      ['Main di luar seperti waktu kecil.', 'C', 'Kamu suka bermain tanpa alasan. Itu ciri Jiwa Anak Ceria.']]],
+    ['Saat kamu melihat hujan turun, kamu?', [
+      ['Mengajak teman main hujan-hujanan.', 'R', 'Kamu suka hal yang tidak biasa. Itu ciri Jiwa Remaja.'],
+      ['Menyiapkan payung dan tetap jalan.', 'D', 'Kamu siap dengan rencana cadangan. Itu ciri Jiwa Dewasa Muda.'],
+      ['Duduk di dekat jendela sambil memandangi hujan.', 'B', 'Kamu suka merenung dalam ketenangan. Itu ciri Jiwa Bijaksana.'],
+      ['Melompat-lompat di genangan air.', 'C', 'Kamu senang dengan hal kecil yang seru. Itu ciri Jiwa Anak Ceria.']]],
+    ['Pendapatmu tentang uang saku atau penghasilan?', [
+      ['Habis untuk hal yang menyenangkan sekarang.', 'R', 'Kamu suka menikmati uang saat ini. Itu ciri Jiwa Remaja.'],
+      ['Ada rencana untuk ditabung dan dikelola.', 'D', 'Kamu mulai memikirkan masa depan. Itu ciri Jiwa Dewasa Muda.'],
+      ['Disimpan dengan hati-hati untuk jaga-jaga.', 'B', 'Kamu berhati-hati dengan uang. Itu ciri Jiwa Bijaksana.'],
+      ['Dipakai untuk membeli mainan atau jajan.', 'C', 'Kamu senang membeli hal kecil yang membahagiakan. Itu ciri Jiwa Anak Ceria.']]],
+    ['Kalau ada yang bertanya usiamu, kamu biasanya?', [
+      ['Menjawab dengan jujur sambil tertawa.', 'R', 'Kamu tidak terlalu peduli angka. Itu ciri Jiwa Remaja.'],
+      ['Menjawab dengan sedikit bangga pada pencapaianmu.', 'D', 'Kamu melihat usia sebagai tahap hidup. Itu ciri Jiwa Dewasa Muda.'],
+      ['Menjawab tenang, karena angka tidak terlalu penting.', 'B', 'Kamu melihat usia dengan bijak. Itu ciri Jiwa Bijaksana.'],
+      ['Menjawab sambil menunjukkan jari-jari kecilmu.', 'C', 'Kamu suka bercanda dengan cara lucu. Itu ciri Jiwa Anak Ceria.']]],
+    ['Kalau ada acara keluarga, kamu?', [
+      ['Mencari teman sebaya untuk ngobrol seru.', 'R', 'Kamu lebih nyaman dengan teman sebaya. Itu ciri Jiwa Remaja.'],
+      ['Membantu menyiapkan acara dan berbincang dengan saudara.', 'D', 'Kamu ikut berperan di keluarga. Itu ciri Jiwa Dewasa Muda.'],
+      ['Mendengarkan cerita orang tua atau saudara yang lebih tua.', 'B', 'Kamu suka mendengar pengalaman. Itu ciri Jiwa Bijaksana.'],
+      ['Bermain dengan anak-anak kecil di sekitar.', 'C', 'Kamu suka bermain dengan siapa saja. Itu ciri Jiwa Anak Ceria.']]],
+    ['Kalau kamu bertemu hewan peliharaan lucu di jalan, kamu?', [
+      ['Foto dan kirim ke grup teman.', 'R', 'Kamu suka membagikan momen lucu. Itu ciri Jiwa Remaja.'],
+      ['Mengelus sebentar, lalu lanjut jalan.', 'D', 'Kamu ramah tapi tetap sibuk. Itu ciri Jiwa Dewasa Muda.'],
+      ['Memperhatikannya dari jauh dengan tenang.', 'B', 'Kamu menikmati pemandangan tanpa mengganggu. Itu ciri Jiwa Bijaksana.'],
+      ['Langsung jongkok dan ikut bermain dengannya.', 'C', 'Kamu mudah akrab dengan siapa pun. Itu ciri Jiwa Anak Ceria.']]],
+    ['Kalau harus memilih cara liburan, kamu?', [
+      ['Taman hiburan atau konser.', 'R', 'Kamu suka keramaian yang seru. Itu ciri Jiwa Remaja.'],
+      ['Liburan singkat yang sudah direncanakan.', 'D', 'Kamu suka liburan yang terarah. Itu ciri Jiwa Dewasa Muda.'],
+      ['Menginap di tempat yang sejuk dan sepi.', 'B', 'Kamu suka ketenangan. Itu ciri Jiwa Bijaksana.'],
+      ['Piknik di taman dengan permainan sederhana.', 'C', 'Kamu suka kegembiraan yang sederhana. Itu ciri Jiwa Anak Ceria.']]],
+    ['Saat dimarahi, kamu biasanya?', [
+      ['Membantah dulu, lalu menyesal.', 'R', 'Kamu cepat bereaksi. Itu ciri Jiwa Remaja.'],
+      ['Mendengarkan, lalu mencoba memperbaiki.', 'D', 'Kamu bertanggung jawab atas kesalahan. Itu ciri Jiwa Dewasa Muda.'],
+      ['Diam dan merenungkan kesalahan.', 'B', 'Kamu memikirkan dampaknya. Itu ciri Jiwa Bijaksana.'],
+      ['Menangis sebentar, lalu tersenyum lagi.', 'C', 'Kamu cepat pulih dari rasa sedih. Itu ciri Jiwa Anak Ceria.']]],
+    ['Kalau ada pertanyaan "mau jadi apa nanti?", kamu?', [
+      ['Bilang belum tahu, dan itu tidak masalah.', 'R', 'Kamu santai dengan masa depan. Itu ciri Jiwa Remaja.'],
+      ['Punya rencana, meski masih bisa berubah.', 'D', 'Kamu sudah memikirkan arah. Itu ciri Jiwa Dewasa Muda.'],
+      ['Ingin membantu orang lain dengan caramu sendiri.', 'B', 'Kamu memikirkan makna hidup. Itu ciri Jiwa Bijaksana.'],
+      ['Ingin jadi sesuatu yang seru dan lucu.', 'C', 'Kamu punya mimpi yang ringan. Itu ciri Jiwa Anak Ceria.']]],
+    ['Saat ada kejutan ulang tahun, kamu?', [
+      ['Kaget dan langsung heboh.', 'R', 'Kamu suka kejutan yang ramai. Itu ciri Jiwa Remaja.'],
+      ['Terharu dan berterima kasih dengan tulus.', 'D', 'Kamu menghargai usaha orang lain. Itu ciri Jiwa Dewasa Muda.'],
+      ['Tersenyum tenang, lalu menikmati momennya.', 'B', 'Kamu menikmati momen dengan dalam. Itu ciri Jiwa Bijaksana.'],
+      ['Bersorak dan meniup lilin dengan semangat.', 'C', 'Kamu bahagia dengan perayaan sederhana. Itu ciri Jiwa Anak Ceria.']]],
+    ['Kalau bisa punya satu kekuatan super, kamu pilih?', [
+      ['Bisa terbang dan pergi ke mana saja.', 'R', 'Kamu suka hal yang bebas dan seru. Itu ciri Jiwa Remaja.'],
+      ['Bisa membaca pikiran supaya tidak salah langkah.', 'D', 'Kamu ingin pilihan yang tepat. Itu ciri Jiwa Dewasa Muda.'],
+      ['Bisa memahami semua bahasa dan perasaan.', 'B', 'Kamu ingin memahami dunia. Itu ciri Jiwa Bijaksana.'],
+      ['Bisa mengubah benda jadi mainan.', 'C', 'Kamu suka berimajinasi. Itu ciri Jiwa Anak Ceria.']]],
+    ['Saat ada tugas yang membosankan, kamu?', [
+      ['Cari cara biar seru, misalnya pakai musik.', 'R', 'Kamu mencari cara membuat hal membosankan jadi seru. Itu ciri Jiwa Remaja.'],
+      ['Selesaikan dengan target waktu yang jelas.', 'D', 'Kamu fokus pada hasil. Itu ciri Jiwa Dewasa Muda.'],
+      ['Kerjakan pelan-pelan dengan tenang.', 'B', 'Kamu menikmati proses. Itu ciri Jiwa Bijaksana.'],
+      ['Tunda sebentar, lalu main dulu.', 'C', 'Kamu suka bermain sebelum bekerja. Itu ciri Jiwa Anak Ceria.']]],
+    ['Dengan siapa kamu paling nyaman bercerita?', [
+      ['Sahabat yang seumuran dan sering main bareng.', 'R', 'Kamu nyaman dengan teman sebaya. Itu ciri Jiwa Remaja.'],
+      ['Teman yang bisa memberi solusi.', 'D', 'Kamu mencari teman yang membantu bertindak. Itu ciri Jiwa Dewasa Muda.'],
+      ['Orang yang lebih tua dan bijaksana.', 'B', 'Kamu mencari nasihat yang dalam. Itu ciri Jiwa Bijaksana.'],
+      ['Siapa pun yang mau mendengarkan dengan senang.', 'C', 'Kamu terbuka pada siapa saja. Itu ciri Jiwa Anak Ceria.']]],
+    ['Kalau bisa kembali ke satu masa, kamu pilih?', [
+      ['Masa SMA yang penuh kejutan.', 'R', 'Kamu rindu masa yang seru. Itu ciri Jiwa Remaja.'],
+      ['Masa sekarang, karena banyak hal baru akan datang.', 'D', 'Kamu melihat masa depan dengan semangat. Itu ciri Jiwa Dewasa Muda.'],
+      ['Masa lalu yang ingin kamu pahami lebih dalam.', 'B', 'Kamu suka merenungi masa lalu. Itu ciri Jiwa Bijaksana.'],
+      ['Masa kecil yang penuh permainan.', 'C', 'Kamu rindu masa bermain. Itu ciri Jiwa Anak Ceria.']]],
+    ['Di akhir hari, kamu merasa?', [
+      ['Lelah tapi puas karena seru.', 'R', 'Kamu suka hari yang penuh energi. Itu ciri Jiwa Remaja.'],
+      ['Lega karena banyak hal selesai.', 'D', 'Kamu merasa tenang setelah bertanggung jawab. Itu ciri Jiwa Dewasa Muda.'],
+      ['Tenang dan sedikit merenung.', 'B', 'Kamu menutup hari dengan refleksi. Itu ciri Jiwa Bijaksana.'],
+      ['Gembira dan siap tidur nyenyak.', 'C', 'Kamu bahagia dengan hari yang sederhana. Itu ciri Jiwa Anak Ceria.']]]
+  ];
+  var KODE_CEPAT = 'LANGSUNG';
+  var SIMPAN = 'tesUsiaHati.v1';
+  var NAMA_LABEL = ['a', 'b', 'c', 'd'];
+
+  // ---------- util ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function tampil(id, ya) { $(id).classList.toggle('sembunyi', !ya); }
+  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.remove('sembunyi'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.add('sembunyi'); }, 2200); }
+  function simpanJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function ambilJSON(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+
+  function pilihanUrut(n) {
+    var o = SOAL[n][1], r = n % 4;
+    return o.slice(r).concat(o.slice(0, r));
+  }
+
+  // ---------- keadaan ----------
+  var jawab = new Array(SOAL.length).fill(null), i = 0;
+
+  function hitung() {
+    var skor = { R: 0, D: 0, B: 0, C: 0 };
+    jawab.forEach(function (k) { if (k) skor[k]++; });
+    var persen = {};
+    URUT_TIPE.forEach(function (k) { persen[k] = Math.round(skor[k] / SOAL.length * 100); });
+    var urut = URUT_TIPE.slice().sort(function (a, b) { return skor[b] - skor[a] || URUT_TIPE.indexOf(a) - URUT_TIPE.indexOf(b); });
+    var teratas = skor[urut[0]];
+    var seri = urut.filter(function (k) { return skor[k] === teratas; });
+    return { skor: skor, persen: persen, urut: urut, seri: seri };
+  }
+
+  // ---------- layar soal ----------
+  function tampilSoal() {
+    var s = SOAL[i];
+    $('infoSoal').textContent = 'Soal ' + (i + 1) + ' dari ' + SOAL.length;
+    $('isiProgres').style.width = ((i + (jawab[i] == null ? 0 : 1)) / SOAL.length * 100) + '%';
+    $('teksSoal').textContent = s[0];
+    var box = $('opsi'); box.innerHTML = '';
+    pilihanUrut(i).forEach(function (pl, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = NAMA_LABEL[k] + ') ' + pl[0];
+      if (jawab[i] === pl[1]) b.className = 'pilih';
+      b.onclick = function () { jawab[i] = pl[1]; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); };
+      box.appendChild(b);
+    });
+    $('btnPrev').disabled = i === 0;
+    $('btnNext').disabled = jawab[i] == null;
+    $('btnNext').textContent = i === SOAL.length - 1 ? 'Lihat hasil' : 'Berikutnya →';
+  }
+
+  function mulai(lanjut) {
+    if (!lanjut) { jawab = new Array(SOAL.length).fill(null); i = 0; }
+    tampil('mulai', false); tampil('hasil', false); tampil('soal', true);
+    tampilSoal();
+    window.scrollTo(0, 0);
+  }
+
+  $('btnMulai').onclick = function () { mulai(false); };
+  $('btnPrev').onclick = function () { if (i > 0) { i--; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); window.scrollTo(0, 0); } };
+  $('btnNext').onclick = function () {
+    if (jawab[i] == null) return;
+    if (i < SOAL.length - 1) { i++; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); window.scrollTo(0, 0); }
+    else tampilHasil();
+  };
+
+  $('btnKode').onclick = function () {
+    if ($('kodeCepat').value.trim().toUpperCase() !== KODE_CEPAT) return toast('Kode tidak dikenal.');
+    jawab = SOAL.map(function () { return URUT_TIPE[Math.floor(Math.random() * 4)]; });
+    i = SOAL.length - 1;
+    simpanJSON(SIMPAN, { jawab: jawab, i: i });
+    tampilHasil();
+  };
+
+  // ---------- analisa per jawaban ----------
+  function tulisPenjelasan(n) {
+    var k = jawab[n];
+    return SOAL[n][1].filter(function (x) { return x[1] === k; })[0];
+  }
+
+  function tampilAnalisa() {
+    var html = '';
+    SOAL.forEach(function (s, n) {
+      var pl = tulisPenjelasan(n);
+      if (!pl) return;
+      var t = TIPE[pl[1]];
+      html += '<div class="analisa"><b>Soal ' + (n + 1) + '</b>' +
+        '<span class="lencana" style="background:' + t.warna + '">' + esc(t.nama) + '</span>' +
+        '<p class="mut" style="margin:6px 0 0">' + esc(s[0]) + '</p>' +
+        '<p class="pilihan">Kamu memilih: <b>' + esc(pl[0]) + '</b></p>' +
+        '<div class="catatan">' + esc(pl[2]) + '</div></div>';
+    });
+    $('analisa').innerHTML = html;
+  }
+
+  // ---------- layar hasil ----------
+  function tampilHasil() {
+    var h = hitung();
+    simpanJSON(SIMPAN + '.hasil', { skor: h.skor, waktu: Date.now() });
+    tampil('soal', false); tampil('hasil', true);
+
+    var utama = TIPE[h.urut[0]];
+    if (h.seri.length > 1) {
+      $('namaUtama').textContent = h.seri.map(function (k) { return TIPE[k].nama; }).join(' & ');
+      $('ringkasUtama').textContent = 'Hatimu seimbang. Kamu punya ciri dari beberapa jiwa sekaligus, dan jawaban di bawah menunjukkan bagian mana yang paling kuat.';
+      $('pendampingTeks').textContent = '';
+    } else {
+      $('namaUtama').textContent = utama.nama;
+      $('ringkasUtama').textContent = utama.ringkas;
+      var kedua = h.urut[1];
+      $('pendampingTeks').textContent = h.skor[kedua] > 0 && h.skor[kedua] !== h.skor[h.urut[0]]
+        ? 'Jiwa pendamping: ' + TIPE[kedua].nama + ' (' + h.persen[kedua] + '%)'
+        : '';
+    }
+
+    var daftar = '';
+    URUT_TIPE.forEach(function (k) {
+      var t = TIPE[k];
+      daftar += '<div class="tipe-baris"><div class="judul"><span>' + t.nama + '</span><span>' + h.skor[k] + ' dari ' + SOAL.length + ' jawaban · ' + h.persen[k] + '%</span></div>' +
+        '<div class="bar"><i style="width:' + h.persen[k] + '%;background:' + t.warna + '"></i></div></div>';
+    });
+    $('daftarTipe').innerHTML = daftar;
+
+    var tampilkan = h.seri.length > 1 ? h.seri : [h.urut[0]];
+    $('detailUtama').innerHTML = tampilkan.map(function (k) {
+      var t = TIPE[k];
+      return '<h3 style="color:' + t.warna + '">' + t.nama + '</h3>' +
+        '<p><b>Ciri-ciri:</b></p><ul class="tips">' + t.ciri.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+        '<p><b>Kekuatanmu:</b> ' + esc(t.kuat) + '</p>' +
+        '<p><b>Yang perlu diperhatikan:</b> ' + esc(t.perlu) + '</p>' +
+        '<p><b>Tips praktis:</b></p><ul class="tips">' + t.tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    }).join('<hr style="border:0;border-top:1px solid var(--garis);margin:12px 0">');
+
+    tampilAnalisa();
+    window.scrollTo(0, 0);
+  }
+
+  $('btnUlang').onclick = function () { if (confirm('Mulai tes dari awal? Jawaban sebelumnya akan dihapus.')) { localStorage.removeItem(SIMPAN); localStorage.removeItem(SIMPAN + '.hasil'); mulai(false); } };
+  $('btnSalin').onclick = function () {
+    var h = hitung();
+    var teks = 'Tes Usia Hati: ' + h.seri.map(function (k) { return TIPE[k].nama; }).join(' & ') + '\n' +
+      URUT_TIPE.map(function (k) { return TIPE[k].nama + ': ' + h.persen[k] + '%'; }).join('\n');
+    if (navigator.clipboard) navigator.clipboard.writeText(teks).then(function () { toast('Hasil disalin.'); }, function () { toast('Gagal menyalin.'); });
+    else toast('Browser tidak mendukung salin.');
+  };
+
+  var tersimpan = ambilJSON(SIMPAN);
+  if (tersimpan && tersimpan.jawab) {
+    jawab = tersimpan.jawab; i = Math.min(tersimpan.i || 0, SOAL.length - 1);
+    if (jawab.every(function (x) { return x != null; }) && ambilJSON(SIMPAN + '.hasil')) { tampilHasil(); }
+    else if (jawab.some(function (x) { return x != null; })) { mulai(true); }
+  }
+
+  // ---------- banner berganti (carousel) ----------
+  var GH = 'https://amajing-grace-2026.github.io/';
+  var SLIDES = [
+    { gambar: 'ads/a.jpg', url: GH + 'Gamebalap/', nama: 'Neon Rush' },
+    { gambar: 'ads/b.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/c.jpg', url: GH + 'ti35-1ipi-t3en/', nama: 'Toko Komputer' },
+    { gambar: 'ads/d.jpg', url: GH + 'wm9d-83sq-y1cx/', nama: 'Amajing Defender' },
+    { gambar: 'ads/e.jpg', url: GH + '5gcx-64k1-i1w1/', nama: 'Ojek Hujan' },
+    { gambar: 'ads/f.jpg', url: GH + 'dunia-awal/', nama: 'Dunia Awal' },
+    { gambar: 'ads/g.jpg', url: GH + 'ul8v-ddod-vdh3/', nama: 'Warung Kopi Naik Kelas' },
+    { gambar: 'ads/h.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/i.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/j.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/k.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal (semua game)' }
+  ];
+  var JEDA_MS = 3000;
+  function buatCarousel(el) {
+    var track = document.createElement('div'); track.className = 'track';
+    var dots = document.createElement('div'); dots.className = 'dots';
+    SLIDES.forEach(function (s) {
+      var a = document.createElement('a');
+      a.className = 'slide'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', s.nama);
+      var img = document.createElement('img'); img.src = s.gambar; img.alt = s.nama;
+      a.appendChild(img); track.appendChild(a);
+    });
+    SLIDES.forEach(function (s, k) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Banner ' + (k + 1) + ': ' + s.nama);
+      b.onclick = function () { pindah(k, false); jeda(); };
+      dots.appendChild(b);
+    });
+    el.appendChild(track); el.appendChild(dots);
+    var idx = 0, timer = null;
+    function lebar() { return track.clientWidth || 1; }
+    function tandai() { Array.prototype.forEach.call(dots.children, function (b, j) { b.classList.toggle('on', j === idx); }); }
+    function pindah(k, instan) {
+      idx = k;
+      track.scrollTo({ left: k * lebar(), behavior: instan ? 'auto' : 'smooth' });
+      tandai();
+    }
+    function nyalakan() {
+      timer = setInterval(function () {
+        var next = (idx + 1) % SLIDES.length;
+        pindah(next, next === 0);
+      }, JEDA_MS);
+    }
+    function jeda() { clearInterval(timer); nyalakan(); }
+    track.addEventListener('scroll', function () {
+      var k = Math.round(track.scrollLeft / lebar());
+      if (k !== idx && k >= 0 && k < SLIDES.length) { idx = k; tandai(); }
+    }, { passive: true });
+    track.addEventListener('pointerdown', jeda, { passive: true });
+    tandai(); nyalakan();
+  }
+  buatCarousel($('kar1'));
+  buatCarousel($('kar2'));
+
+  // ---------- bagikan ----------
+  var URL_SITUS = location.href.split('#')[0];
+  var TEKS_SHARE = 'Coba "Tes Usia Hati" — 20 soal lucu, tahu usia hatimu: Jiwa Remaja, Jiwa Dewasa Muda, Jiwa Bijaksana, atau Jiwa Anak Ceria. Coba juga yuk!';
+  function bagikan() {
+    if (navigator.share) {
+      navigator.share({ title: 'Tes Usia Hati', text: TEKS_SHARE, url: URL_SITUS }).catch(function () {});
+    } else {
+      salinLink();
+    }
+  }
+  function salinLink() {
+    var teks = TEKS_SHARE + ' ' + URL_SITUS;
+    if (navigator.clipboard) navigator.clipboard.writeText(teks).then(function () { toast('Link dan teks disalin.'); }, function () { toast('Gagal menyalin.'); });
+    else toast('Browser tidak mendukung salin.');
+  }
+  $('btnShare').onclick = bagikan;
+  $('btnSalinLink').onclick = salinLink;
+  $('btnWa').href = 'https://wa.me/?text=' + encodeURIComponent(TEKS_SHARE + ' ' + URL_SITUS);
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>
