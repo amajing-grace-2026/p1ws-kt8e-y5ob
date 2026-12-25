@@ -1,6 +1,6 @@
 // Service worker Tes Usia Hati — jaringan dulu, cache cadangan saat offline.
 // Naikkan CACHE setiap rilis.
-const CACHE = 'tes-usia-hati-v2';
+const CACHE = 'tes-usia-hati-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './favicon-32.png'];
 
 self.addEventListener('install', e => {
